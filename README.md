@@ -155,7 +155,9 @@ in the pod:
 - Tenant users are capped at USER: an ADMIN or DEVELOPER claim from the tenant gives USER.
 - The external API is no longer `/api/**` for every known source application. Only the gateway's explicit routes and
   its own client are allowed. There is no lookup in authorization-service.
-- The `fint-flyt-authorization-oauth2-client` registration is only needed for `FlytAccess`.
+- The OAuth2 client registration is only needed for `FlytAccess`, and must be called `authorization-service` (see
+  [Access to source applications](#access-to-source-applications)). It uses the `fint-flyt-authorization-oauth2-client`
+  secret through `fint.flyt.authorization.sso.*`.
 - Caffeine is no longer brought in.
 - A Swagger UI under `/api` (eapply) must list exact routes in `public-paths`, or move out of `/api`.
 
