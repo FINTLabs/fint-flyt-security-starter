@@ -66,6 +66,10 @@ public class FlytAccessAutoConfiguration {
         interceptor.setClientRegistrationIdResolver { CLIENT_REGISTRATION_ID }
         // The default resolves the incoming caller, which would fetch one token per user.
         interceptor.setPrincipalResolver { APP_PRINCIPAL }
+        // Drops the cached token when authorization-service answers 401/403 invalid_token, so the next call gets a new one.
+        interceptor.setAuthorizationFailureHandler(
+            OAuth2ClientHttpRequestInterceptor.authorizationFailureHandler(authorizedClientService),
+        )
 
         return FlytAccess(
             restClientBuilder
