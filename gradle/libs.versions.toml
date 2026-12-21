@@ -6,7 +6,7 @@ kotlin-stdlib = "2.4.21"
 ktlint-gradle = "15.0.1"
 ktlint-cli = "1.8.0"
 binary-compatibility-validator = "0.18.2"
-logback = "1.6.8"
+logback = "1.6.10"
 
 [libraries]
 logback-core = { module = "ch.qos.logback:logback-core", version.ref = "logback" }
